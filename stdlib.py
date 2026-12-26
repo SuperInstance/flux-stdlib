@@ -50,7 +50,7 @@ class FluxProgram:
             regs = dict(initial_regs) if initial_regs else {}
             mem = memory if memory is not None else [0] * 65536
             regs_out, _ = self.extended_fn(regs, mem)
-            return regs_out
+            return {i: regs_out.get(i, 0) for i in range(16)}
         
         regs = [0] * 64
         stack = [0] * 4096

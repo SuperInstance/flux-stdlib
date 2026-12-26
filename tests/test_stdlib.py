@@ -18,12 +18,15 @@ from stdlib import FluxProgram, ProgramCategory, PROGRAMS
 class TestProgramCategory:
     """Tests for the ProgramCategory enum."""
 
-    def test_enum_has_eight_members(self):
-        assert len(ProgramCategory) == 8
+    def test_enum_has_twelve_members(self):
+        assert len(ProgramCategory) == 12
 
     def test_all_category_names(self):
         names = {cat.name for cat in ProgramCategory}
-        expected = {"MATH", "SORT", "SEARCH", "CRYPTO", "STRING", "FLEET", "SENSOR", "UTILITY"}
+        expected = {
+            "MATH", "SORT", "SEARCH", "CRYPTO", "STRING", "FLEET", "SENSOR", "UTILITY",
+            "MEMORY", "IO", "DATASTRUCT", "CONVERSION",
+        }
         assert names == expected
 
     def test_all_category_values_are_strings(self):
@@ -132,8 +135,8 @@ class TestFluxProgram:
 class TestProgramsDict:
     """Tests for the global PROGRAMS dictionary."""
 
-    def test_program_count_is_13(self):
-        assert len(PROGRAMS) == 13
+    def test_program_count(self):
+        assert len(PROGRAMS) == 48
 
     def test_all_entries_are_fluxprogram_instances(self):
         for name, program in PROGRAMS.items():
@@ -182,21 +185,33 @@ class TestProgramsDict:
                 f"{name}: size_bytes({program.size_bytes}) != bytecode len({len(program.bytecode)})"
 
     def test_expected_program_names_present(self):
-        expected = {"abs", "max", "min", "factorial", "power", "fibonacci",
-                     "gcd", "sum_to_n", "swap", "copy", "negate", "double", "square"}
+        expected = {
+            "abs", "byte_swap", "clamp", "copy", "double", "factorial", "fibonacci",
+            "gcd", "hex_to_int", "int_to_hex", "int_to_string", "is_positive", "is_zero",
+            "lcm", "lerp", "max", "memcmp_reg", "memcpy_reg", "memset_reg", "memswap_reg",
+            "min", "modular_exp", "modulo", "negate", "power", "print_char", "print_hex",
+            "print_int", "print_string", "queue_dequeue", "queue_enqueue", "ringbuf_read",
+            "ringbuf_write", "sign", "square", "stack_peek", "stack_pop", "stack_push",
+            "strcat", "strcmp", "strcpy", "string_to_int", "strlen", "strrev", "strupper",
+            "sum_to_n", "swap", "triple",
+        }
         assert set(PROGRAMS.keys()) == expected
 
-    def test_categories_used_are_math_and_utility(self):
+    def test_categories_with_programs(self):
         cats = {p.category for p in PROGRAMS.values()}
-        assert cats == {ProgramCategory.MATH, ProgramCategory.UTILITY}
+        assert cats == {
+            ProgramCategory.MATH, ProgramCategory.UTILITY, ProgramCategory.MEMORY,
+            ProgramCategory.STRING, ProgramCategory.IO, ProgramCategory.DATASTRUCT,
+            ProgramCategory.CONVERSION,
+        }
 
     def test_math_programs_count(self):
         math_count = sum(1 for p in PROGRAMS.values() if p.category == ProgramCategory.MATH)
-        assert math_count == 8
+        assert math_count == 14
 
     def test_utility_programs_count(self):
         util_count = sum(1 for p in PROGRAMS.values() if p.category == ProgramCategory.UTILITY)
-        assert util_count == 5
+        assert util_count == 8
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

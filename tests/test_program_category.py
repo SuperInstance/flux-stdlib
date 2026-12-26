@@ -8,7 +8,10 @@ class TestProgramCategory:
     """Tests for ProgramCategory enum values and behavior."""
 
     def test_all_categories_exist(self):
-        expected = {"MATH", "SORT", "SEARCH", "CRYPTO", "STRING", "FLEET", "SENSOR", "UTILITY"}
+        expected = {
+            "MATH", "SORT", "SEARCH", "CRYPTO", "STRING", "FLEET", "SENSOR", "UTILITY",
+            "MEMORY", "IO", "DATASTRUCT", "CONVERSION",
+        }
         actual = {cat.name for cat in ProgramCategory}
         assert actual == expected
 
@@ -40,8 +43,20 @@ class TestProgramCategory:
     def test_sensor_category(self):
         assert ProgramCategory.SENSOR.value == "sensor"
 
+    def test_memory_category(self):
+        assert ProgramCategory.MEMORY.value == "memory"
+
+    def test_io_category(self):
+        assert ProgramCategory.IO.value == "io"
+
+    def test_datastruct_category(self):
+        assert ProgramCategory.DATASTRUCT.value == "datastruct"
+
+    def test_conversion_category(self):
+        assert ProgramCategory.CONVERSION.value == "conversion"
+
     def test_total_count(self):
-        assert len(ProgramCategory) == 8
+        assert len(ProgramCategory) == 12
 
     def test_uniqueness_of_values(self):
         values = [cat.value for cat in ProgramCategory]
@@ -49,7 +64,7 @@ class TestProgramCategory:
 
     def test_iteration(self):
         categories = list(ProgramCategory)
-        assert len(categories) == 8
+        assert len(categories) == 12
 
     def test_comparison_by_identity(self):
         assert ProgramCategory.MATH is ProgramCategory.MATH

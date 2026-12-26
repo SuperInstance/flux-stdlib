@@ -84,7 +84,7 @@ class TestNegate:
         assert r2[0] == 42
 
     def test_category(self):
-        assert PROGRAMS["negate"].category == ProgramCategory.UTILITY
+        assert PROGRAMS["negate"].category == ProgramCategory.MATH
 
 
 class TestDouble:

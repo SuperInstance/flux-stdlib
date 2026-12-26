@@ -11,15 +11,17 @@ class TestProgramsRegistry:
         assert isinstance(PROGRAMS, dict)
 
     def test_total_program_count(self):
-        assert len(PROGRAMS) == 13
+        assert len(PROGRAMS) == 48
 
     def test_all_math_programs_present(self):
-        expected = {"abs", "max", "min", "factorial", "power", "fibonacci", "gcd", "sum_to_n"}
+        expected = {"abs", "clamp", "factorial", "fibonacci", "gcd", "lcm", "lerp", "max",
+                    "min", "modular_exp", "negate", "power", "sign", "sum_to_n"}
         actual = {name for name, p in PROGRAMS.items() if p.category == ProgramCategory.MATH}
         assert actual == expected
 
     def test_all_utility_programs_present(self):
-        expected = {"swap", "copy", "negate", "double", "square"}
+        expected = {"copy", "double", "is_positive", "is_zero", "modulo", "square",
+                     "swap", "triple"}
         actual = {name for name, p in PROGRAMS.items() if p.category == ProgramCategory.UTILITY}
         assert actual == expected
 
@@ -90,14 +92,18 @@ class TestProgramsRegistry:
 class TestCategoryDistribution:
     """Tests for category distribution across programs."""
 
-    def test_only_math_and_utility_have_programs(self):
+    def test_programs_span_the_implemented_categories(self):
         used_categories = {p.category for p in PROGRAMS.values()}
-        assert used_categories == {ProgramCategory.MATH, ProgramCategory.UTILITY}
+        assert used_categories == {
+            ProgramCategory.MATH, ProgramCategory.UTILITY, ProgramCategory.MEMORY,
+            ProgramCategory.STRING, ProgramCategory.IO, ProgramCategory.DATASTRUCT,
+            ProgramCategory.CONVERSION,
+        }
 
-    def test_math_has_8_programs(self):
+    def test_math_has_14_programs(self):
         math_count = sum(1 for p in PROGRAMS.values() if p.category == ProgramCategory.MATH)
-        assert math_count == 8
+        assert math_count == 14
 
-    def test_utility_has_5_programs(self):
+    def test_utility_has_8_programs(self):
         util_count = sum(1 for p in PROGRAMS.values() if p.category == ProgramCategory.UTILITY)
-        assert util_count == 5
+        assert util_count == 8
